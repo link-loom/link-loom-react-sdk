@@ -232,6 +232,14 @@ export { default as useAsyncOptions } from './components/stoneos/record/useAsync
 export { default as EntityDialog } from './components/stoneos/record/EntityDialog.component.jsx';
 export { default as EntityRecordDialog } from './components/stoneos/record/EntityRecordDialog.component.jsx';
 export { default as PropertyField } from './components/stoneos/record/PropertyField.component.jsx';
+export { default as RichTextField } from './components/stoneos/rich-text/RichTextField.component.jsx';
+export {
+  RICH_TEXT_FIELD_LABELS,
+  resolveRichTextFieldLabels,
+} from './components/stoneos/rich-text/richTextField.labels.js';
+export { markdownToHtml, markdownToText } from './components/stoneos/rich-text/markdown.helpers.js';
+export { default as PersonField } from './components/stoneos/person-field/PersonField.component.jsx';
+export { PERSON_FIELD_LABELS, resolvePersonFieldLabels } from './components/stoneos/person-field/personField.labels.js';
 export { default as DirtyStateFooter } from './components/stoneos/record/DirtyStateFooter.component.jsx';
 export { default as ReadOnlyNotice } from './components/stoneos/record/ReadOnlyNotice.component.jsx';
 export { default as ReasonDialog } from './components/stoneos/record/ReasonDialog.component.jsx';

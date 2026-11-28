@@ -613,3 +613,80 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===== Rich text field (RichTextField over the SDK TextEditor, Tiptap) =====
+   The editor is styled for a full-page writing surface (3rem of padding, 16px body, its own font, and a
+   `p:not(:first-child)` rule that sets the second paragraph apart). Inside a record it reads like the rest of the
+   form; each selector carries `.stos-rich-text` plus the editor's own chain so it wins. */
+.stos-rich-text .simple-editor .simple-editor-content .tiptap.ProseMirror {
+  padding: 10px 12px;
+  font-family: var(--stos-font-ui);
+  font-size: var(--stos-fs-13, 13px);
+  color: var(--stos-text-primary);
+}
+.stos-rich-text .tiptap.ProseMirror p,
+.stos-rich-text .tiptap.ProseMirror p:not(:first-child) {
+  font-family: var(--stos-font-ui);
+  font-size: var(--stos-fs-13, 13px);
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+.stos-rich-text .tiptap.ProseMirror p:last-child {
+  margin-bottom: 0;
+}
+.stos-rich-text .tiptap.ProseMirror h1,
+.stos-rich-text .tiptap.ProseMirror h2,
+.stos-rich-text .tiptap.ProseMirror h3 {
+  font-family: var(--stos-font-display, var(--stos-font-ui));
+  font-weight: 600;
+  margin: 12px 0 4px;
+}
+.stos-rich-text .tiptap.ProseMirror h1 { font-size: var(--stos-fs-16, 16px); }
+.stos-rich-text .tiptap.ProseMirror h2 { font-size: var(--stos-fs-14, 14px); }
+.stos-rich-text .tiptap.ProseMirror h3 { font-size: var(--stos-fs-13, 13px); }
+.stos-rich-text .tiptap.ProseMirror ul,
+.stos-rich-text .tiptap.ProseMirror ol {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+.stos-rich-text .tiptap-toolbar {
+  min-height: 34px;
+  padding: 2px 6px;
+}
+/* The editor's page surface keeps 200px however short the field is; inside a record the field's rows set its
+   height. */
+.stos-rich-text .simple-editor .content-wrapper {
+  height: auto;
+  min-height: 0;
+}
+
+/* Quiet: the toolbar keeps its place but waits to be wanted, so a field being read does not look like an open
+   editor. */
+.stos-rich-text--quiet .tiptap-toolbar {
+  opacity: 0;
+  transition: opacity var(--stos-motion-fast, 120ms) ease-in-out;
+}
+.stos-rich-text--quiet:hover .tiptap-toolbar,
+.stos-rich-text--quiet:focus-within .tiptap-toolbar {
+  opacity: 1;
+}
+
+/* Titled: the label sits on the toolbar's line and the toolbar gives up the room the label takes (measured by the
+   field into --stos-rich-text-label-space). The label sits above the sticky toolbar (z-index 10) and never takes
+   the pointer. */
+.stos-rich-text--titled .tiptap-toolbar {
+  padding-left: var(--stos-rich-text-label-space, 108px);
+}
+.stos-rich-text--titled .stos-rich-text__label {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  margin: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
