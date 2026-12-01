@@ -47,7 +47,11 @@ const QuickLinkCard = ({
   className = 'd-flex col-12 col-sm-6 col-md-6 col-lg-6 mb-3',
 }) => {
   const resolvedHex = iconColor || DEFAULT_COLORS[colorName] || DEFAULT_COLORS.indigo;
-  const resolvedBg = hexToRgba(resolvedHex, backgroundPercentage ?? 0.15);
+  const alpha = backgroundPercentage ?? 0.15;
+  // A hex colour gives its rgba tint; a CSS variable or any other colour is mixed by the browser (it follows the theme).
+  const resolvedBg = /^#[0-9a-f]{6}$/i.test(resolvedHex)
+    ? hexToRgba(resolvedHex, alpha)
+    : `color-mix(in srgb, ${resolvedHex} ${Math.round(alpha * 100)}%, transparent)`;
 
   return (
     <article className={className}>
@@ -90,7 +94,7 @@ QuickLinkCard.propTypes = {
   description: PropTypes.string,
   Icon: PropTypes.elementType.isRequired,
   colorName: PropTypes.oneOf(['indigo', 'cyan', 'amber', 'red']),
-  iconColor: PropTypes.string, // HEX
+  iconColor: PropTypes.string, // HEX or any CSS colour (a variable too)
   backgroundPercentage: PropTypes.number,
 };
 
