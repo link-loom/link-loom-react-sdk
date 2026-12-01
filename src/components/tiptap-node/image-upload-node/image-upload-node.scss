@@ -16,7 +16,8 @@
   --tiptap-image-upload-icon-color: var(--white);
 }
 
-.dark {
+.dark,
+[data-bs-theme="dark"] {
   --tt-button-default-icon-color: var(--tt-gray-dark-a-600);
 
   --tiptap-image-upload-active: var(--tt-brand-color-400);

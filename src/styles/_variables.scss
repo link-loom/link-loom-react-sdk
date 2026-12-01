@@ -188,16 +188,17 @@
   --tt-card-border-color: var(--tt-gray-light-a-100);
 }
 
-/* Global colors - Dark mode */
-.dark {
-  --tt-bg-color: var(--black);
+/* Global colors - Dark mode (a Link Loom shell's dark surfaces when present) */
+.dark,
+[data-bs-theme="dark"] {
+  --tt-bg-color: var(--ll-color-surface, var(--black));
   --tt-border-color: var(--tt-gray-dark-a-200);
   --tt-border-color-tint: var(--tt-gray-dark-a-100);
   --tt-sidebar-bg-color: var(--tt-gray-dark-100);
   --tt-scrollbar-color: var(--tt-gray-dark-a-200);
   --tt-cursor-color: var(--tt-brand-color-400);
   --tt-selection-color: rgba(122, 82, 255, 0.2);
-  --tt-card-bg-color: var(--tt-gray-dark-50);
+  --tt-card-bg-color: var(--ll-color-surface, var(--tt-gray-dark-50));
   --tt-card-border-color: var(--tt-gray-dark-a-50);
 
   --tt-shadow-elevated-md:
@@ -228,7 +229,8 @@
   --tt-color-text-red-contrast: hsla(8, 79%, 79%, 0.4);
 }
 
-.dark {
+.dark,
+[data-bs-theme="dark"] {
   --tt-color-text-gray: hsl(0, 0%, 61%);
   --tt-color-text-brown: hsl(18, 35%, 58%);
   --tt-color-text-orange: hsl(25, 53%, 53%);
@@ -273,7 +275,8 @@
   --tt-color-highlight-pink-contrast: rgba(225, 136, 179, 0.27);
 }
 
-.dark {
+.dark,
+[data-bs-theme="dark"] {
   --tt-color-highlight-yellow: #6b6524;
   --tt-color-highlight-green: #509568;
   --tt-color-highlight-blue: #6e92aa;

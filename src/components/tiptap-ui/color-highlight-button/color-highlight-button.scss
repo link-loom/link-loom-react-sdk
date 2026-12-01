@@ -20,7 +20,9 @@
     filter: brightness(95%);
     mix-blend-mode: multiply;
 
-    .dark & {
+    .dark &,
+
+    [data-bs-theme="dark"] & {
       filter: brightness(140%);
       mix-blend-mode: lighten;
     }
@@ -36,7 +38,9 @@
     }
   }
 
-  .dark & {
+  .dark &,
+
+  [data-bs-theme="dark"] & {
     &[data-active-state="on"] {
       .tiptap-button-highlight {
         &::after {

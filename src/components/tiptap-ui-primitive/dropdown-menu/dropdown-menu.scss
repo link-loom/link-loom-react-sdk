@@ -4,7 +4,9 @@
   --tt-popover-text-color: var(--tt-gray-light-a-600);
   --tt-popover-label: var(--tt-gray-light-a-400);
 
-  .dark & {
+  .dark &,
+
+  [data-bs-theme="dark"] & {
     --tt-popover-border-color: var(--tt-gray-dark-a-50);
     --tt-popover-bg-color: var(--tt-gray-dark-50);
     --tt-popover-text-color: var(--tt-gray-dark-a-600);

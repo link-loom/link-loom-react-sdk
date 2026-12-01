@@ -5,8 +5,10 @@
   --tt-toolbar-border-color: var(--tt-gray-light-a-100);
 }
 
-.dark {
-  --tt-toolbar-bg-color: var(--black);
+.dark,
+[data-bs-theme="dark"] {
+  // Inside a Link Loom shell the toolbar takes the app's dark surface; elsewhere TipTap's black.
+  --tt-toolbar-bg-color: var(--ll-color-surface, var(--black));
   --tt-toolbar-border-color: var(--tt-gray-dark-a-50);
 }
 
