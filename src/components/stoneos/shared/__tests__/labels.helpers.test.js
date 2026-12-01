@@ -8,13 +8,29 @@ import {
   resolveLabels,
 } from '../labels.helpers.js';
 
-const DICTIONARIES = { en: { save: 'Save', nested: { a: 'A', b: 'B' } }, es: { save: 'Guardar', nested: { a: 'a', b: 'b' } } };
+const DICTIONARIES = {
+  en: { save: 'Save', nested: { a: 'A', b: 'B' } },
+  es: { save: 'Guardar', nested: { a: 'a', b: 'b' } },
+  zh: { save: '保存', nested: { a: '甲', b: '乙' } },
+};
 
 describe('normalizeLocale', () => {
   it('reads the language of a regional or upper-case locale', () => {
     assert.equal(normalizeLocale('es-CO', DICTIONARIES), 'es');
     assert.equal(normalizeLocale('ES', DICTIONARIES), 'es');
     assert.equal(normalizeLocale('es_MX', DICTIONARIES), 'es');
+  });
+
+  it('reads Simplified Chinese from any zh tag', () => {
+    assert.equal(normalizeLocale('zh', DICTIONARIES), 'zh');
+    assert.equal(normalizeLocale('zh-CN', DICTIONARIES), 'zh');
+    assert.equal(normalizeLocale('zh-Hans', DICTIONARIES), 'zh');
+    assert.equal(normalizeLocale('zh_CN', DICTIONARIES), 'zh');
+    assert.equal(normalizeLocale('ZH-hans-CN', DICTIONARIES), 'zh');
+  });
+
+  it('reads English for zh when the kit has no Chinese copy', () => {
+    assert.equal(normalizeLocale('zh-CN', { en: {}, es: {} }), 'en');
   });
 
   it('falls back to English for a language without copy, and for nothing', () => {
@@ -63,6 +79,8 @@ describe('resolveLabels', () => {
     assert.equal(resolveLabels(DICTIONARIES, undefined, 'es').save, 'Guardar');
     assert.equal(resolveLabels(DICTIONARIES, { save: 'Grabar' }, 'es-CO').save, 'Grabar');
     assert.equal(resolveLabels(DICTIONARIES, undefined, 'de').save, 'Save');
+    assert.equal(resolveLabels(DICTIONARIES, undefined, 'zh-CN').save, '保存');
+    assert.equal(resolveLabels(DICTIONARIES, { nested: { b: 'B2' } }, 'zh').nested.a, '甲');
   });
 });
 

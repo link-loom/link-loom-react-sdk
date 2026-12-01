@@ -39,7 +39,7 @@ export const DefaultToolbar = CustomSearchToolbar;
 /**
  * Quick filter only, right-aligned. The placeholder is not hardcoded: it comes
  * from `localeText.toolbarQuickFilterPlaceholder`, so it follows the grid
- * `locale` ("Buscar…" for `es`, "Search…" for `en`). `toolbar="search"`.
+ * `locale` ("Buscar…" for `es`, "搜索…" for `zh`, "Search…" for `en`). `toolbar="search"`.
  */
 export const SearchToolbar = () => {
   return (

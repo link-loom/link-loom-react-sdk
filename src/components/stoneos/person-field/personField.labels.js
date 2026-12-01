@@ -19,6 +19,15 @@ export const PERSON_FIELD_LABELS = Object.freeze({
     loading: 'Cargando personas…',
     unknownPerson: 'Persona desconocida',
   },
+  zh: {
+    label: '人员',
+    placeholder: '搜索人员',
+    me: '我',
+    meLower: '我',
+    noMatch: '没有匹配项',
+    loading: '正在加载人员…',
+    unknownPerson: '未知人员',
+  },
 });
 
 export const resolvePersonFieldLabels = (labels, locale = 'en') => resolveLabels(PERSON_FIELD_LABELS, labels, locale);

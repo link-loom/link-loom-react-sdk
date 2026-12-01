@@ -27,6 +27,19 @@ export const DATA_TABLE_LABELS = Object.freeze({
     expandAll: 'Expandir todo',
     editStages: 'Editar estados',
   }),
+  zh: Object.freeze({
+    addRow: '添加任务',
+    addChildPlaceholder: '子任务名称',
+    ungrouped: '无状态',
+    empty: '暂无内容',
+    emptyHint: '有记录时，会显示在此列表中。',
+    expandGroup: '展开此分组',
+    collapseGroup: '收起此分组',
+    groupOptions: '分组选项',
+    collapseAll: '全部收起',
+    expandAll: '全部展开',
+    editStages: '编辑状态',
+  }),
 });
 
 export const resolveDataTableLabels = (overrides, locale) => resolveLabels(DATA_TABLE_LABELS, overrides, locale);

@@ -27,6 +27,15 @@ export const ROW_ACTION_LABELS = Object.freeze({
     'copy-link': 'Copiar enlace',
     delete: 'Eliminar',
   }),
+  zh: Object.freeze({
+    quickview: '快速查看',
+    edit: '编辑',
+    'open-page': '打开页面',
+    'open-new-tab': '在新标签页中打开',
+    'copy-id': '复制 ID',
+    'copy-link': '复制链接',
+    delete: '删除',
+  }),
 });
 
 // The handler each action asks of `handlers`.

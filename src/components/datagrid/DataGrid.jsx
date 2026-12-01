@@ -38,7 +38,7 @@ const toSxArray = (value) => (Array.isArray(value) ? value : [value]);
  * Style configuration (all optional, all additive):
  *   preset       'legacy' | 'list' | 'compact' | 'card' | 'admin'   (default 'legacy' = today's behaviour)
  *   tableStyle   partial style object deep-merged over the preset
- *   locale       'en' | 'es'   overrides the preset's locale
+ *   locale       'en' | 'es' | 'zh'   overrides the preset's locale
  *   toolbar      'none' | 'default' | 'search' | Component   overrides the preset's toolbar
  *   hideHeader   boolean   collapses the column headers (for stacked grids)
  *   actionsIcon  'vertical' | 'horizontal'   icon of the row-actions button

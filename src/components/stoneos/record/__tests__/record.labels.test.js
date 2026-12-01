@@ -16,13 +16,22 @@ const valueAt = (dictionary, path) => path.split('.').reduce((value, key) => val
 
 const placeholdersOf = (text) => (String(text).match(/\{\w+\}/g) || []).sort();
 
+const LOCALES = ['en', 'es', 'zh'];
+const TRANSLATIONS = ['es', 'zh'];
+
 describe('RECORD_KIT_LABELS', () => {
-  it('has the same keys in English and Spanish', () => {
-    assert.deepEqual(pathsOf(RECORD_KIT_LABELS.es).sort(), pathsOf(RECORD_KIT_LABELS.en).sort());
+  it('ships English, Spanish and Chinese', () => {
+    assert.deepEqual(Object.keys(RECORD_KIT_LABELS).sort(), [...LOCALES].sort());
   });
 
-  it('has a sentence at every key, in both languages', () => {
-    ['en', 'es'].forEach((locale) => {
+  it('has the same keys in every language', () => {
+    TRANSLATIONS.forEach((locale) => {
+      assert.deepEqual(pathsOf(RECORD_KIT_LABELS[locale]).sort(), pathsOf(RECORD_KIT_LABELS.en).sort(), locale);
+    });
+  });
+
+  it('has a sentence at every key, in every language', () => {
+    LOCALES.forEach((locale) => {
       pathsOf(RECORD_KIT_LABELS[locale]).forEach((path) => {
         const text = valueAt(RECORD_KIT_LABELS[locale], path);
         assert.equal(typeof text, 'string', `${locale} ${path}`);
@@ -32,12 +41,14 @@ describe('RECORD_KIT_LABELS', () => {
   });
 
   it('keeps the placeholders of a sentence in its translation', () => {
-    pathsOf(RECORD_KIT_LABELS.en).forEach((path) => {
-      assert.deepEqual(
-        placeholdersOf(valueAt(RECORD_KIT_LABELS.es, path)),
-        placeholdersOf(valueAt(RECORD_KIT_LABELS.en, path)),
-        path,
-      );
+    TRANSLATIONS.forEach((locale) => {
+      pathsOf(RECORD_KIT_LABELS.en).forEach((path) => {
+        assert.deepEqual(
+          placeholdersOf(valueAt(RECORD_KIT_LABELS[locale], path)),
+          placeholdersOf(valueAt(RECORD_KIT_LABELS.en, path)),
+          `${locale} ${path}`,
+        );
+      });
     });
   });
 
@@ -50,9 +61,26 @@ describe('RECORD_KIT_LABELS', () => {
     assert.deepEqual(untranslated.filter((path) => !shared.includes(path)), []);
   });
 
+  it('actually translates to Chinese: no sentence repeats the English one', () => {
+    const untranslated = pathsOf(RECORD_KIT_LABELS.en).filter(
+      (path) => valueAt(RECORD_KIT_LABELS.zh, path) === valueAt(RECORD_KIT_LABELS.en, path),
+    );
+
+    assert.deepEqual(untranslated, []);
+  });
+
+  it('writes Chinese with no Latin words but placeholders and the ID abbreviation', () => {
+    pathsOf(RECORD_KIT_LABELS.zh).forEach((path) => {
+      const text = valueAt(RECORD_KIT_LABELS.zh, path).replace(/\{\w+\}/g, '').replace(/\bID\b/g, '');
+      assert.doesNotMatch(text, /[A-Za-z]/, path);
+    });
+  });
+
   it('gathers the labels of the row actions and of the list surface', () => {
-    assert.equal(RECORD_KIT_LABELS.en.rowActions, ROW_ACTION_LABELS.en);
-    assert.equal(RECORD_KIT_LABELS.es.list, LIST_SURFACE_LABELS.es);
+    LOCALES.forEach((locale) => {
+      assert.equal(RECORD_KIT_LABELS[locale].rowActions, ROW_ACTION_LABELS[locale], locale);
+      assert.equal(RECORD_KIT_LABELS[locale].list, LIST_SURFACE_LABELS[locale], locale);
+    });
   });
 
   it('writes Spanish without voseo', () => {
@@ -64,9 +92,11 @@ describe('RECORD_KIT_LABELS', () => {
 });
 
 describe('ROW_ACTION_LABELS and LIST_SURFACE_LABELS', () => {
-  it('have the same keys in English and Spanish', () => {
-    assert.deepEqual(Object.keys(ROW_ACTION_LABELS.es), Object.keys(ROW_ACTION_LABELS.en));
-    assert.deepEqual(Object.keys(LIST_SURFACE_LABELS.es), Object.keys(LIST_SURFACE_LABELS.en));
+  it('have the same keys in every language', () => {
+    TRANSLATIONS.forEach((locale) => {
+      assert.deepEqual(Object.keys(ROW_ACTION_LABELS[locale]), Object.keys(ROW_ACTION_LABELS.en), locale);
+      assert.deepEqual(Object.keys(LIST_SURFACE_LABELS[locale]), Object.keys(LIST_SURFACE_LABELS.en), locale);
+    });
   });
 });
 
@@ -76,6 +106,16 @@ describe('resolveRecordLabels', () => {
     assert.equal(resolveRecordLabels(undefined, 'es').save, 'Guardar');
     assert.equal(resolveRecordLabels(undefined, 'es-CO').save, 'Guardar');
     assert.equal(resolveRecordLabels(undefined, 'fr').save, 'Save');
+  });
+
+  it('reads Chinese from any zh tag, nested labels included', () => {
+    const labels = resolveRecordLabels(undefined, 'zh-CN');
+
+    assert.equal(labels.save, '保存');
+    assert.equal(resolveRecordLabels(undefined, 'zh-Hans').cancel, '取消');
+    assert.equal(resolveRecordLabels(undefined, 'zh_CN').discardTitle, '放弃更改？');
+    assert.equal(labels.rowActions.delete, '删除');
+    assert.equal(labels.list.filteredEmptyTitle, '没有结果');
   });
 
   it('puts the overrides of the app on top, nested ones included', () => {
@@ -96,6 +136,13 @@ describe('autocompleteLabelsOf', () => {
       clearText: 'Limpiar',
       loadingText: 'Cargando…',
       noOptionsText: 'Sin coincidencias',
+    });
+    assert.deepEqual(autocompleteLabelsOf(resolveRecordLabels(undefined, 'zh')), {
+      openText: '打开',
+      closeText: '关闭',
+      clearText: '清除',
+      loadingText: '加载中…',
+      noOptionsText: '没有匹配项',
     });
   });
 });

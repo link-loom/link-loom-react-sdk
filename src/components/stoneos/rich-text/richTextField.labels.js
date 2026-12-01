@@ -15,6 +15,13 @@ export const RICH_TEXT_FIELD_LABELS = Object.freeze({
     save: 'Guardar',
     cancel: 'Cancelar',
   },
+  zh: {
+    placeholder: '添加详细信息',
+    clickToEdit: '点击编辑',
+    empty: '暂无详细信息',
+    save: '保存',
+    cancel: '取消',
+  },
 });
 
 export const resolveRichTextFieldLabels = (labels, locale = 'en') =>

@@ -89,6 +89,11 @@ describe('footerLabelsOf', () => {
     });
     assert.equal(spanish.displayedRowsLabel({ from: 26, to: 50, count: 80 }), '26–50 de 80');
     assert.equal(spanish.pageLabels.next, 'Página siguiente');
+
+    const chinese = footerLabelsOf(resolveListLabels(undefined, 'zh-CN'));
+    assert.equal(chinese.rowsPerPageLabel, '每页行数：');
+    assert.equal(chinese.displayedRowsLabel({ from: 26, to: 50, count: 80 }), '26–50，共 80 条');
+    assert.equal(chinese.pageLabels.next, '下一页');
   });
 });
 

@@ -49,6 +49,28 @@ export const LIST_SURFACE_LABELS = Object.freeze({
     nextPage: 'Página siguiente',
     previousPage: 'Página anterior',
   }),
+  zh: Object.freeze({
+    loadErrorTitle: '无法加载列表',
+    retry: '重试',
+    clearFilters: '清除筛选',
+    filteredEmptyTitle: '没有结果',
+    filteredEmptyDescription: '更改或清除筛选条件以查看更多内容。',
+    emptyTitle: '暂无内容',
+    loading: '加载中…',
+    options: '选项',
+    untitled: '未命名',
+    savedCopy: '正在显示此设备上最近加载的副本',
+    viewMode: '视图模式',
+    viewList: '列表',
+    viewGrid: '网格',
+    viewTree: '树形',
+    rowsPerPage: '每页行数：',
+    displayedRows: '{from}–{to}，共 {count} 条',
+    firstPage: '第一页',
+    lastPage: '最后一页',
+    nextPage: '下一页',
+    previousPage: '上一页',
+  }),
 });
 
 // The labels of a locale with the app's overrides on top.

@@ -4,7 +4,8 @@ const hasOwn = (object, key) => Object.prototype.hasOwnProperty.call(object, key
 
 const isPlainObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 
-// 'es-CO' and 'ES' read the Spanish dictionary; a language the kit has no copy for reads English.
+// 'es-CO' and 'ES' read the Spanish dictionary, 'zh-CN', 'zh-Hans' and 'zh_CN' the Chinese one; a language
+// the kit has no copy for reads English.
 export const normalizeLocale = (locale, dictionaries) => {
   const language = String(locale || '')
     .toLowerCase()
@@ -46,7 +47,7 @@ export const mergeLabels = (base, overrides) => {
   return merged;
 };
 
-// The labels of a locale ({ en: {...}, es: {...} }) with the app's overrides on top.
+// The labels of a locale ({ en: {...}, es: {...}, zh: {...} }) with the app's overrides on top.
 export const resolveLabels = (dictionaries, overrides, locale) =>
   mergeLabels(dictionaries[normalizeLocale(locale, dictionaries)], overrides);
 

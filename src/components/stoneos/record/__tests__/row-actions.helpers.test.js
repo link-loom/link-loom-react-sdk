@@ -38,9 +38,10 @@ describe('row actions catalog', () => {
     );
   });
 
-  it('has the same actions in English and Spanish', () => {
+  it('has the same actions in every language', () => {
     assert.deepEqual(Object.keys(ROW_ACTION_LABELS.en).sort(), [...ROW_ACTIONS].sort());
     assert.deepEqual(Object.keys(ROW_ACTION_LABELS.es), Object.keys(ROW_ACTION_LABELS.en));
+    assert.deepEqual(Object.keys(ROW_ACTION_LABELS.zh), Object.keys(ROW_ACTION_LABELS.en));
   });
 });
 

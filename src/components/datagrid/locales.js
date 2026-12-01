@@ -1,4 +1,4 @@
-import { esES } from '@mui/x-data-grid/locales';
+import { esES, zhCN } from '@mui/x-data-grid/locales';
 
 /**
  * Base `localeText` per locale, straight from MUI. `en` is intentionally
@@ -7,6 +7,7 @@ import { esES } from '@mui/x-data-grid/locales';
  */
 const BASE_LOCALE_TEXT = {
   es: esES.components.MuiDataGrid.defaultProps.localeText,
+  zh: zhCN.components.MuiDataGrid.defaultProps.localeText,
 };
 
 /**
@@ -22,9 +23,18 @@ const LOCALE_OVERRIDES = {
       labelDisplayedRows: ({ from, to, count }) => `${from}–${to} de ${count}`,
     },
   },
+  zh: {
+    noRowsLabel: '暂无内容',
+    noResultsOverlayLabel: '没有结果',
+    toolbarQuickFilterPlaceholder: '搜索…',
+    MuiTablePagination: {
+      labelRowsPerPage: '每页行数：',
+      labelDisplayedRows: ({ from, to, count }) => `${from}–${to}，共 ${count} 条`,
+    },
+  },
 };
 
-export const DATAGRID_LOCALES = ['en', 'es'];
+export const DATAGRID_LOCALES = ['en', 'es', 'zh'];
 
 const cache = {};
 const warned = new Set();
@@ -34,10 +44,16 @@ const warned = new Set();
  *
  * - `'en'` (or nothing) → `undefined`, i.e. MUI defaults. Current behaviour.
  * - `'es'`              → MUI `esES` + the overrides above.
+ * - `'zh'`              → MUI `zhCN` + the overrides above.
+ *
+ * A regional tag reads its language: `'es-CO'` → `'es'`, `'zh-CN'` / `'zh-Hans'` → `'zh'`.
  *
  * Results are cached so the same object identity is handed to MUI on every render.
  */
-export const getDataGridLocale = (locale = 'en') => {
+export const getDataGridLocale = (requestedLocale = 'en') => {
+  const locale = String(requestedLocale || '')
+    .toLowerCase()
+    .split(/[-_]/)[0];
   if (!locale || locale === 'en') return undefined;
 
   if (cache[locale]) return cache[locale];
